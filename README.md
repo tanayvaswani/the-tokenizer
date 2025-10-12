@@ -51,3 +51,37 @@ docker build -t the-tokenizer -f Dockerfile
 ```bash
 docker run the-tokenizer
 ```
+
+### Development Instructions (Using Docker Compose)
+
+1. Start the app with hot reloading
+
+```bash
+docker compose up --watch
+```
+
+2. Stop all the services
+
+```bash
+docker compose down -v
+```
+
+3. Access the shell of a service
+
+```bash
+docker compose run the-tokenizer /bin/bash
+```
+
+### Production Instructions (Using Docker Compose)
+
+1. Start the app with hot reloading
+
+```bash
+docker compose up -d
+```
+
+2. Stop all the services
+
+```bash
+docker compose down -v
+```
