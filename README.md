@@ -35,3 +35,19 @@ uv sync
 ```bash
 uv run fastapi dev
 ```
+
+### Production Instructions (Using Docker)
+
+> **Required Docker**
+
+1. Build the docker image
+
+```bash
+docker build -t the-tokenizer -f Dockerfile
+```
+
+2. Run the docker container
+
+```bash
+docker run the-tokenizer
+```
