@@ -1,26 +1,27 @@
-import tiktoken
+import uvicorn
 
-encoding_engine = tiktoken.encoding_for_model("gpt-5")
-sample_text = "Hey There! My name is Tanay Vaswani"
+from fastapi import FastAPI
+
+from routes.engine import engine_router
+
+app = FastAPI()
 
 
-def run(
-    engine: tiktoken.Encoding,
-    text: str
-):
-    tokens = engine.encode(text=text)
-    print(f"""Tokens: {tokens}\n""")  # Tokens: [25216, 3274, 0, 3673, 1308, 382, 30431, 356, 52444, 100777]
+@app.get("/health")
+async def health_check():
+    return {"message": "ok"}
 
-    decoded_text = engine.decode(tokens=tokens)
-    print(f"""Decoded Text: {decoded_text}\n""")  # Decoded Text: Hey There! My name is Tanay Vaswani
+app.include_router(engine_router)
 
-    for key, token in enumerate(tokens):
-        decoded_token = engine.decode(tokens=[token])
-        print(f"""{key + 1}. Decoded Token: {decoded_token}""")
+
+def run():
+    uvicorn.run(
+        "main:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=True
+    )
 
 
 if __name__ == "__main__":
-    run(
-        engine=encoding_engine,
-        text=sample_text
-    )
+    run()
