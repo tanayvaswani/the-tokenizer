@@ -38,7 +38,7 @@ uv run fastapi dev
 
 ### Production Instructions (Using Docker)
 
-> **Required Docker**
+> **Requires Docker**
 
 1. Build the docker image
 
