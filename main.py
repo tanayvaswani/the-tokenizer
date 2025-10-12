@@ -2,7 +2,7 @@ import uvicorn
 
 from fastapi import FastAPI
 
-from routes.engine import engine_router
+from .routes import engine_router
 
 app = FastAPI()
 

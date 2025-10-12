@@ -2,7 +2,7 @@ import tiktoken
 
 from fastapi import APIRouter
 
-from ..types import (
+from ..lib.types import (
     EncodeRequest,
     EncodeResponse,
     DecodeRequest,
